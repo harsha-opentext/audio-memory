@@ -1,0 +1,21 @@
+name: iOS Build
+on:
+  push:
+    branches: [feature/ios-app]
+    paths: ["Recollect/**", ".github/workflows/ios-build.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode
+        run: xcodebuild -version
+      - name: Build and test
+        working-directory: Recollect
+        run: |
+          xcodebuild test \
+            -project Recollect.xcodeproj \
+            -scheme Recollect \
+            -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max' \
+            CODE_SIGNING_ALLOWED=NO
