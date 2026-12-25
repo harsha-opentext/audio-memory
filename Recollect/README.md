@@ -50,3 +50,5 @@ Run UI automation manually via any of three entry points:
    ```
 2. **Xcode:** Select the `Recollect` scheme → Test Plan → **`RecollectUIAutomation`**, then run **⌘U**.
 3. **GitHub Actions:** Trigger `.github/workflows/ios-ui-automation.yml` manually via **Actions → iOS UI Automation (Manual Only) → Run workflow** (`workflow_dispatch` only; never runs on push or pull request).
+
+CI:iOS Build workflow runs tests with code coveragereporting enabled.
