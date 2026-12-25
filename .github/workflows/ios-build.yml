@@ -1,0 +1,32 @@
+name: iOS Build
+on:
+  push:
+    branches: [feature/ios-app]
+    paths: ["Recollect/**", ".github/workflows/ios-build.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode
+        run: xcodebuild -version
+      - name: Build and test
+        working-directory: Recollect
+        run: |
+          xcodebuild test \
+            -project Recollect.xcodeproj \
+            -scheme Recollect \
+            -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max' \
+            -enableCodeCoverage YES \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Code coverage report
+        if: always()
+        run: xcrun xccov view --report --only-targets Recollect/TestResults.xcresult || true
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults.xcresult
+          path: Recollect/TestResults.xcresult
