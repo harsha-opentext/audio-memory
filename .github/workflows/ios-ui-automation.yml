@@ -1,0 +1,19 @@
+name: iOS UI Automation (Manual Only)
+on:
+  workflow_dispatch:
+jobs:
+  ui-automation:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run manual UI automation suite
+        working-directory: Recollect
+        run: ./scripts/run_ui_automation.sh
+      - name: Upload xcresult diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recollect-ui-automation-xcresult
+          path: Recollect/build/ui-automation-results/*.xcresult
+          retention-days: 7
