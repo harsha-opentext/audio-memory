@@ -8,7 +8,7 @@ The defining architectural requirement of Recollect is: **the audio and verbatim
 
 ```mermaid
 flowchart TB
-    T0["TIER 0: Raw Evidence (Immutable)<br/>Encrypted .ogg Audio + SHA-256 + Capture Metadata"]
+    T0["TIER 0: Raw Evidence (Immutable)<br/>FileVault-Protected Audio + SHA-256 + Capture Metadata"]
     T1["TIER 1: Verbatim Record (Versioned + Overlay)<br/>ASR Transcript Segments + Non-Destructive User Edits"]
     T2["TIER 2: Derived Structured Memory (Provisional & Regenerable)<br/>Claims, Commitments, Decisions, Entities, Episodic Summaries"]
 
@@ -20,7 +20,7 @@ flowchart TB
 
 | Tier | Mutability | Authority Level | Rebuildable? |
 | :--- | :--- | :--- | :--- |
-| **Tier 0 — Raw Audio** | Immutable (append or hard-delete only) | **Ground Truth** | No (backed up encrypted) |
+| **Tier 0 — Raw Audio** | Immutable (append or hard-delete only) | **Ground Truth** | No (backed up encrypted via `restic`) |
 | **Tier 1 — Verbatim Transcript** | Versioned per ASR run; user edits stored as overlays | **Verified Record** (ASR = machine-observed; User Edit = user-verified) | Yes (re-run ASR on Tier 0; user edits preserved) |
 | **Tier 2 — Structured Memory** | Provisional; versioned per extraction run; user adjudications stored separately | **Hypothesis / Index** until `user_confirmed` | Yes (wipe & regenerate from Tier 1 anytime) |
 
@@ -56,24 +56,24 @@ If the extraction LLM outputs a claim whose quote cannot be matched back to the 
 Every Tier 2 item carries an explicit `epistemic_status`:
 
 1. **`extracted_unverified` (Default):** Produced by the LLM extraction pass. Always rendered with a subtle visual badge (e.g., *Inferred*) in UI and Q&A.
-2. **`user_confirmed`:** Harsha tapped "Confirm" (e.g., during morning triage). Promoted in retrieval ranking and preserved across re-extractions.
+2. **`user_confirmed`:** Harsha tapped "Confirm" (e.g., during morning/evening triage). Promoted in retrieval ranking and preserved across re-extractions.
 3. **`user_edited`:** Harsha modified the text, due date, or actor. Stores `original_extracted_text` alongside `user_text`.
 4. **`disputed` / `retracted`:** Harsha marked it false (*"I was joking"*, *"That was a podcast playing in the background"*, *"Misheard"*). Excluded from future Q&A answers and retained as a negative signal so re-extraction does not resurrect it for the same span.
-5. **`superseded`:** A newer confirmed fact or decision explicitly replaced this one (e.g., *"Moved API launch from Tuesday to Friday"*). Both remain in history with a `supersedes_id` link so temporal queries (*"What was the original deadline?"*) still work!
+5. **`superseded`:** A newer confirmed fact or decision explicitly replaced this one (e.g., *"Moved API launch from Tuesday to Friday"*). Both remain in history with a `supersedes_id` link so temporal queries (*"What was the original deadline?"*) still work.
 
 ---
 
-## 4. Extraction Compute Strategy (8 GB VM vs. M2 vs. Opt-In Cloud)
+## 4. Extraction Compute Strategy (MacBook Air M2 16 GB Local MLX)
 
-Structured extraction requires an instruction-following LLM that reliably emits strict JSON with verbatim quotes. On a **4 vCPU / 8 GB RAM CPU-only VM**, LLM inference is the tightest bottleneck:
+Structured extraction requires an instruction-following LLM that reliably emits strict JSON with verbatim quotes. Running directly on Harsha's **MacBook Air M2 (16 GB unified memory)** eliminates the 3B CPU-only bottleneck from the earlier design:
 
-| Option | Feasibility on 4 vCPU / 8 GB VM | Privacy | Accuracy | Recommendation |
+| Option | Feasibility on MacBook Air M2 (16 GB) | Privacy | Accuracy | Recommendation |
 | :--- | :--- | :--- | :--- | :--- |
-| **Local 3B–4B quantized LLM (`llama.cpp` Q4_K_M, e.g., Qwen2.5-3B / Llama-3.2-3B)** | ~2.5–3.5 GB RAM; ~6–12 tokens/sec on 4 vCPU. Extracts 1 day of speech (~15k words) in ~15–25 min overnight. | **100% Local** | Good for summaries & obvious tasks; moderate on subtle nuance | **Default on VM today** (runs strictly after Whisper finishes, never concurrently) |
-| **MacBook Air M2 (16 GB RAM) Local 7B–8B / 14B (`MLX` / `Ollama`)** | Runs on M2 at ~25–50 tokens/sec. Extracts a full day in ~2–4 min. | **100% Local** | High accuracy, strong JSON adherence | **Primary target once M2 is available** |
-| **Opt-In Cloud API (e.g., Gemini / Claude / OpenAI with zero-data-retention API)** | Instant, zero VM RAM | Leaves VM (transcript text only, never raw audio) | Highest accuracy | **Optional per-tag opt-in** (disabled by default; only processes chunks tagged `cloud_allowed`) |
+| **Local 7B–8B 4-bit MLX LLM (`mlx-lm` / `ollama`, e.g., Qwen2.5-7B-Instruct / Llama-3.1-8B)** | ~5.0–5.8 GB unified RAM; ~25–40 tokens/sec on M2. Extracts 1 day of speech (~15k words) in **~2–4 minutes**. | **100% Local** | High accuracy, strong structured JSON adherence | **Recommended Day-1 default** (coexists comfortably with macOS desktop apps; unloaded immediately after batch) |
+| **Local 14B 4-bit MLX LLM (e.g., Qwen2.5-14B-Instruct 4-bit)** | ~9.0–10.0 GB unified RAM; ~12–18 tokens/sec on M2. Extracts 1 day in **~5–8 minutes**. | **100% Local** | Very high nuance & commitment precision | **Overnight / idle upgrade option** (run only when user is idle on AC power so desktop apps don't swap) |
+| **Opt-In Cloud API (e.g., Gemini / Claude / OpenAI with zero-data-retention API)** | Zero local RAM | Leaves Mac (transcript text only, never raw audio) | Highest accuracy | **Strictly opt-in escape hatch** (disabled by default; only processes sessions explicitly tagged `cloud_allowed`) |
 
-> **Critical Design Choice:** Recollect is **100% useful even with Tier 2 extraction paused or running at minimal 3B local quality**, because Tier 1 hybrid search (FTS5 + embeddings) searches the verbatim transcripts directly. Never let LLM extraction block transcript availability.
+> **Critical Design Choice:** Recollect is **100% useful even with Tier 2 extraction paused**, because Tier 1 hybrid search (FTS5 + embeddings) searches the verbatim transcripts directly—both on the Mac and in the iPhone's offline mirror. Never let LLM extraction block transcript availability.
 
 ---
 
@@ -81,13 +81,13 @@ Structured extraction requires an instruction-following LLM that reliably emits 
 
 ### 5.1 Correcting Transcripts (Tier 1)
 When ASR mishears *"Indiranagar"* as *"Indira nagar"* or *"Rohan"* as *"Rowan"*:
-- Harsha edits the segment inline in the web/mobile UI.
+- Harsha edits the segment inline in the Mac Web UI (or iOS app when synced).
 - The edit writes a row to `transcript_edits(segment_id, original_text, edited_text, edited_at)`—never overwriting the raw ASR output.
-- A lightweight background hook immediately updates the FTS5 index, recomputes the chunk's embedding, and optionally offers: *"Add 'Rohan' to custom Whisper vocabulary?"*
+- A lightweight background hook immediately updates the FTS5 index, recomputes the chunk's embedding, queues an updated mobile mirror delta, and optionally offers: *"Add 'Rohan' to custom Whisper vocabulary?"*
 
 ### 5.2 Correcting Structured Memory (Tier 2)
 - Harsha can Confirm, Edit, Dismiss/Retract, or Merge Entities (e.g., merging `Priya` and `Priya Menon`).
 - All user adjudications live in `memory_adjudications`, keyed by `memory_item_id` and `(chunk_id, start_ms, end_ms)`.
-- When Harsha runs `recollect re-extract --from 2026-01-01` after upgrading to a better LLM on the MacBook Air M2:
+- When Harsha runs `recollect re-extract --from 2026-01-01` after upgrading to a better local MLX model or prompt version:
   - `extracted_unverified` items from older extraction runs are replaced.
   - `user_confirmed`, `user_edited`, and `retracted` items are **never overwritten or resurrected**.
