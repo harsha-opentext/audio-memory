@@ -1,0 +1,28 @@
+{
+  "configurations" : [
+    {
+      "id" : "RECOLLECT-UI-AUTOMATION-MANUAL",
+      "name" : "Manual UI Automation",
+      "options" : {
+        "language" : "en",
+        "region" : "US"
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true,
+    "userAttachmentLifetime" : "keepAlways"
+  },
+  "testTargets" : [
+    {
+      "enabled" : true,
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Recollect.xcodeproj",
+        "identifier" : "RecollectUITests",
+        "name" : "RecollectUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

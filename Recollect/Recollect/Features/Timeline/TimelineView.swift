@@ -113,6 +113,7 @@ struct TimelineView: View {
                     .padding(.vertical, 10)
             }
             .recollectGlassPill(tint: RecollectTheme.evidenceCyan)
+            .accessibilityIdentifier("timeline.loadSampleButton")
         }
         .padding(24)
         .frame(maxWidth: .infinity)

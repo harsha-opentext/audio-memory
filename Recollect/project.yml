@@ -82,3 +82,4 @@ schemes:
       testPlans:
         - path: Recollect.xctestplan
           defaultPlan: true
+        - path: RecollectUIAutomation.xctestplan

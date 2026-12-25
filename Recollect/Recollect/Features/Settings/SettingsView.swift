@@ -16,11 +16,13 @@ struct SettingsView: View {
         Form {
             Section {
                 TextField("https://harsha-mba.tailnet.ts.net", text: $sync.hubBaseURLString)
+                    .accessibilityIdentifier("settings.hubURLField")
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .keyboardType(.URL)
 
                 SecureField("Per-Device 256-bit Bearer Token", text: $tokenDraft)
+                    .accessibilityIdentifier("settings.tokenField")
                     .onAppear { tokenDraft = sync.deviceToken }
                     .onChange(of: tokenDraft) { _, newValue in
                         sync.deviceToken = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -103,6 +105,7 @@ struct SettingsView: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Done") { dismiss() }
+                    .accessibilityIdentifier("settings.doneButton")
             }
         }
     }

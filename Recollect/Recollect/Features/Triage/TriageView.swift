@@ -30,6 +30,7 @@ struct TriageView: View {
                                 .padding(.vertical, 9)
                         }
                         .recollectGlassPill(tint: selected ? RecollectTheme.inferredViolet : nil)
+                        .accessibilityIdentifier("triage.filter.\(mode.rawValue)")
                     }
                 }
 

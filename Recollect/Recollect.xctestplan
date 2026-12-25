@@ -21,6 +21,7 @@
       }
     },
     {
+      "enabled" : false,
       "parallelizable" : false,
       "target" : {
         "containerPath" : "container:Recollect.xcodeproj",

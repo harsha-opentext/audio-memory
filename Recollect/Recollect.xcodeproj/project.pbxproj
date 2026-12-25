@@ -49,7 +49,13 @@
 		9EFCF797398EF3FC130C84DC /* LocalBufferStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99572AC673BA72AEC38A9AB6 /* LocalBufferStoreTests.swift */; };
 		5219EFDEBFC50D406B3DA220 /* OfflineMirrorStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 350AE12031A8AC95F4AA2CB2 /* OfflineMirrorStoreTests.swift */; };
 		148A50413D02AD1F98867CAC /* MockMacHubURLProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69278DD6786F6DC57FFB2208 /* MockMacHubURLProtocol.swift */; };
-		46FB493E1E4624571B178319 /* RecollectUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24EDDA04A929C3A37EFD582F /* RecollectUITests.swift */; };
+		A17943C37286E4787EC226A6 /* AskOfflineSearchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C5515AB7A0A90A08108B5 /* AskOfflineSearchUITests.swift */; };
+		517774111BC94DE5628A45AD /* CaptureAndConsentUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC9863B2E2964567BB2FD7CC /* CaptureAndConsentUITests.swift */; };
+		16855DD1F1B4B39720D25224 /* SettingsAndAccessibilityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B876F6EC01F0D2B34E1C76C6 /* SettingsAndAccessibilityUITests.swift */; };
+		58AB1E805EC5C729EAF396DA /* RecollectAppRobot.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF22138A13637DA45692B913 /* RecollectAppRobot.swift */; };
+		88EA1CAF2AA838030674CE05 /* RecollectUITestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7DC66708919DBEF63665B7 /* RecollectUITestCase.swift */; };
+		E5FB72B383738C5504BE7CD8 /* TimelineAndDeletionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFA7ECC5480DE042619C62FE /* TimelineAndDeletionUITests.swift */; };
+		7D87E49A0FA3A26002E852A9 /* TriageWorkflowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47DB15B93844F669C5BF3055 /* TriageWorkflowUITests.swift */; };
 		2347D7988F701F2E82D26C2A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */; };
 		FC21C91320A4B1346982E58D /* RecollectWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 265015407EA871F36E7BF9A0 /* RecollectWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -134,7 +140,14 @@
 		99572AC673BA72AEC38A9AB6 /* LocalBufferStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocalBufferStoreTests.swift"; path = "RecollectTests/LocalBufferStoreTests.swift"; sourceTree = SOURCE_ROOT; };
 		350AE12031A8AC95F4AA2CB2 /* OfflineMirrorStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfflineMirrorStoreTests.swift"; path = "RecollectTests/OfflineMirrorStoreTests.swift"; sourceTree = SOURCE_ROOT; };
 		69278DD6786F6DC57FFB2208 /* MockMacHubURLProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MockMacHubURLProtocol.swift"; path = "RecollectTests/Support/MockMacHubURLProtocol.swift"; sourceTree = SOURCE_ROOT; };
-		24EDDA04A929C3A37EFD582F /* RecollectUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectUITests.swift"; path = "RecollectUITests/RecollectUITests.swift"; sourceTree = SOURCE_ROOT; };
+		22F925896055F96CEF74FE4D /* RecollectUIAutomation.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "RecollectUIAutomation.xctestplan"; path = "RecollectUIAutomation.xctestplan"; sourceTree = SOURCE_ROOT; };
+		FC5C5515AB7A0A90A08108B5 /* AskOfflineSearchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AskOfflineSearchUITests.swift"; path = "RecollectUITests/AskOfflineSearchUITests.swift"; sourceTree = SOURCE_ROOT; };
+		BC9863B2E2964567BB2FD7CC /* CaptureAndConsentUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CaptureAndConsentUITests.swift"; path = "RecollectUITests/CaptureAndConsentUITests.swift"; sourceTree = SOURCE_ROOT; };
+		B876F6EC01F0D2B34E1C76C6 /* SettingsAndAccessibilityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsAndAccessibilityUITests.swift"; path = "RecollectUITests/SettingsAndAccessibilityUITests.swift"; sourceTree = SOURCE_ROOT; };
+		EF22138A13637DA45692B913 /* RecollectAppRobot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectAppRobot.swift"; path = "RecollectUITests/Support/RecollectAppRobot.swift"; sourceTree = SOURCE_ROOT; };
+		EE7DC66708919DBEF63665B7 /* RecollectUITestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectUITestCase.swift"; path = "RecollectUITests/Support/RecollectUITestCase.swift"; sourceTree = SOURCE_ROOT; };
+		EFA7ECC5480DE042619C62FE /* TimelineAndDeletionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TimelineAndDeletionUITests.swift"; path = "RecollectUITests/TimelineAndDeletionUITests.swift"; sourceTree = SOURCE_ROOT; };
+		47DB15B93844F669C5BF3055 /* TriageWorkflowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TriageWorkflowUITests.swift"; path = "RecollectUITests/TriageWorkflowUITests.swift"; sourceTree = SOURCE_ROOT; };
 		BF8DEFD4AB31DEB40136A478 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "RecollectWidgets/Info.plist"; sourceTree = SOURCE_ROOT; };
 		12453E8F04A30A0D118825C5 /* QuickCaptureWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "QuickCaptureWidget.swift"; path = "RecollectWidgets/QuickCaptureWidget.swift"; sourceTree = SOURCE_ROOT; };
 		B742247593E17EAC6F3289EC /* RecollectLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectLiveActivity.swift"; path = "RecollectWidgets/RecollectLiveActivity.swift"; sourceTree = SOURCE_ROOT; };
@@ -154,6 +167,7 @@
 				2537C279940BEAD226101D54 /* RecollectTests */,
 				F4FF74A128FBB968D68B7812 /* RecollectUITests */,
 				F6B7592AB197CF20E4347C46 /* Recollect.xctestplan */,
+				22F925896055F96CEF74FE4D /* RecollectUIAutomation.xctestplan */,
 				5151B46607EBC8890D8DFCC2 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -226,7 +240,13 @@
 		F4FF74A128FBB968D68B7812 /* RecollectUITests */ = {
 			isa = PBXGroup;
 			children = (
-				24EDDA04A929C3A37EFD582F /* RecollectUITests.swift */,
+				FC5C5515AB7A0A90A08108B5 /* AskOfflineSearchUITests.swift */,
+				BC9863B2E2964567BB2FD7CC /* CaptureAndConsentUITests.swift */,
+				B876F6EC01F0D2B34E1C76C6 /* SettingsAndAccessibilityUITests.swift */,
+				EF22138A13637DA45692B913 /* RecollectAppRobot.swift */,
+				EE7DC66708919DBEF63665B7 /* RecollectUITestCase.swift */,
+				EFA7ECC5480DE042619C62FE /* TimelineAndDeletionUITests.swift */,
+				47DB15B93844F669C5BF3055 /* TriageWorkflowUITests.swift */,
 			);
 			name = RecollectUITests;
 			sourceTree = "<group>";
@@ -428,7 +448,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				46FB493E1E4624571B178319 /* RecollectUITests.swift */,
+				A17943C37286E4787EC226A6 /* AskOfflineSearchUITests.swift */,
+				517774111BC94DE5628A45AD /* CaptureAndConsentUITests.swift */,
+				16855DD1F1B4B39720D25224 /* SettingsAndAccessibilityUITests.swift */,
+				58AB1E805EC5C729EAF396DA /* RecollectAppRobot.swift */,
+				88EA1CAF2AA838030674CE05 /* RecollectUITestCase.swift */,
+				E5FB72B383738C5504BE7CD8 /* TimelineAndDeletionUITests.swift */,
+				7D87E49A0FA3A26002E852A9 /* TriageWorkflowUITests.swift */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

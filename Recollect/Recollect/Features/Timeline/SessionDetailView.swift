@@ -117,6 +117,7 @@ struct SessionDetailView: View {
                     Image(systemName: "trash")
                         .foregroundStyle(RecollectTheme.recordingCoral)
                 }
+                .accessibilityIdentifier("session.deleteButton")
             }
         }
         .task { reload() }

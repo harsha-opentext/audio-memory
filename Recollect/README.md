@@ -20,12 +20,33 @@ Native Swift / SwiftUI iOS companion app for **Recollect** (v1.1 Mac-First Archi
 
 ## End-to-End Tests
 
-Run the full regression suite (full-stack simulated Mac Hub protocol E2E tests + XCUITest user journeys) on your MacBook Air M2:
+### Default Suite (Fast — runs on ⌘U and CI)
+
+Run the deterministic unit & full-stack simulated Mac Hub protocol E2E suite on your MacBook Air M2:
 
 ```bash
 ./scripts/run_tests.sh
 ```
 
-Or press **⌘U** in Xcode using the shared `Recollect` scheme and `Recollect.xctestplan`.
-- **`RecollectTests`:** Deterministic in-process `MockMacHubURLProtocol` tests covering capture→sync→mirror→offline search, laptop-sleep store-and-forward, 201/200/409 idempotency, Voice Note fast path, "Forget last 5m" offline redaction + Mac flush, server tombstone cascade + provenance invariant, Tier 1 transcript edit overlays, Tier 2 adjudication/retraction, 3-label Q&A + abstention, VAD silence gating, crash `.partial` recovery, and 10 GB LRU eviction.
-- **`RecollectUITests`:** Real Simulator UI journeys launched with isolated `--uitesting --uitesting-seed` state covering consent guardrails, transcript edit overlays, offline FTS5 search, triage confirmation, and Ambient Mode opt-in.
+Or press **⌘U** in Xcode using the shared `Recollect` scheme and default `Recollect.xctestplan`.
+- **`RecollectTests` (enabled by default):** In-process `MockMacHubURLProtocol` tests covering capture→sync→mirror→offline search, laptop-sleep store-and-forward, 201/200/409 idempotency, Voice Note fast path, "Forget last 5m" offline redaction + Mac flush, server tombstone cascade + provenance invariant, Tier 1 transcript edit overlays, Tier 2 adjudication/retraction, 3-label Q&A + abstention, VAD silence gating, crash `.partial` recovery, and 10 GB LRU eviction.
+- **`RecollectUITests` (disabled by default):** Excluded from `Recollect.xctestplan` so UI automation never slows down local `⌘U` runs or per-commit checks.
+
+### End-to-End UI Automation (Manual Only — Disabled by Default)
+
+Full Simulator XCUITest suites live under `RecollectUITests/` (built on a Page Object / Robot harness in `Support/` with isolated `--uitesting` SQLite state and automatic failure screenshots):
+- `CaptureAndConsentUITests.swift` — capture modes, `With Others (Consented)` consent banner, Forget Last 5m confirmation, bookmark idle guard, quick tags.
+- `TimelineAndDeletionUITests.swift` — empty state → sample archive, Tier 1 transcript edit overlay preserving immutable raw ASR, permanent hard-delete cascade across Timeline and Ask.
+- `AskOfflineSearchUITests.swift` — offline MacBook Air indicator, FTS5 hit cards, zero-result abstention.
+- `TriageWorkflowUITests.swift` — confirm/retract adjudication, Confirmed filter, All Caught Up state.
+- `SettingsAndAccessibilityUITests.swift` — Bounded Ambient Mode C opt-in toggle and Mac Hub URL persistence.
+
+Run UI automation manually via any of three entry points:
+1. **CLI script (saves `.xcresult` under `build/ui-automation-results/`):**
+   ```bash
+   ./scripts/run_ui_automation.sh
+   # Optional single-suite filter:
+   ./scripts/run_ui_automation.sh RecollectUITests/CaptureAndConsentUITests
+   ```
+2. **Xcode:** Select the `Recollect` scheme → Test Plan → **`RecollectUIAutomation`**, then run **⌘U**.
+3. **GitHub Actions:** Trigger `.github/workflows/ios-ui-automation.yml` manually via **Actions → iOS UI Automation (Manual Only) → Run workflow** (`workflow_dispatch` only; never runs on push or pull request).
