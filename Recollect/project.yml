@@ -60,3 +60,25 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.harsha.recollect.tests
         OTHER_LDFLAGS: "-lsqlite3"
+  RecollectUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: RecollectUITests
+    dependencies:
+      - target: Recollect
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.harsha.recollect.uitests
+        TEST_TARGET_NAME: Recollect
+schemes:
+  Recollect:
+    build:
+      targets:
+        Recollect: all
+        RecollectTests: [test]
+        RecollectUITests: [test]
+    test:
+      testPlans:
+        - path: Recollect.xctestplan
+          defaultPlan: true

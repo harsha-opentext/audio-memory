@@ -17,3 +17,15 @@ Native Swift / SwiftUI iOS companion app for **Recollect** (v1.1 Mac-First Archi
 3. Ensure App Group `group.com.harsha.recollect` is enabled on both targets so the Live Activity and Action Button intents share live capture state.
 4. Build and run on your iPhone 16 Pro Max (or Simulator).
 5. In **Settings → Mac Hub**, enter your MacBook Air M2 Tailscale URL (e.g. `https://harsha-mba.<tailnet>.ts.net`) and paste your per-device Bearer token—or tap **Load Sample Archive** to explore the Liquid Glass Timeline, Ask, and Triage views immediately.
+
+## End-to-End Tests
+
+Run the full regression suite (full-stack simulated Mac Hub protocol E2E tests + XCUITest user journeys) on your MacBook Air M2:
+
+```bash
+./scripts/run_tests.sh
+```
+
+Or press **⌘U** in Xcode using the shared `Recollect` scheme and `Recollect.xctestplan`.
+- **`RecollectTests`:** Deterministic in-process `MockMacHubURLProtocol` tests covering capture→sync→mirror→offline search, laptop-sleep store-and-forward, 201/200/409 idempotency, Voice Note fast path, "Forget last 5m" offline redaction + Mac flush, server tombstone cascade + provenance invariant, Tier 1 transcript edit overlays, Tier 2 adjudication/retraction, 3-label Q&A + abstention, VAD silence gating, crash `.partial` recovery, and 10 GB LRU eviction.
+- **`RecollectUITests`:** Real Simulator UI journeys launched with isolated `--uitesting --uitesting-seed` state covering consent guardrails, transcript edit overlays, offline FTS5 search, triage confirmation, and Ambient Mode opt-in.

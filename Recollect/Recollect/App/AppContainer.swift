@@ -27,9 +27,17 @@ public final class AppContainer {
     public var mirrorRefreshNonce: Int = 0
 
     private init() {
-        let baseDir = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.harsha.recollect")
-            ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-                .appendingPathComponent("Recollect", isDirectory: true)
+        let args = ProcessInfo.processInfo.arguments
+        let isUITesting = args.contains("--uitesting")
+        let baseDir: URL
+        if isUITesting {
+            baseDir = FileManager.default.temporaryDirectory
+                .appendingPathComponent("RecollectUITests-\(UUID().uuidString)", isDirectory: true)
+        } else {
+            baseDir = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.com.harsha.recollect")
+                ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+                    .appendingPathComponent("Recollect", isDirectory: true)
+        }
 
         do {
             try FileManager.default.createDirectory(at: baseDir, withIntermediateDirectories: true)
@@ -56,6 +64,13 @@ public final class AppContainer {
         self.ambientStartHour = UserDefaults.standard.object(forKey: "recollect.ambientStartHour") as? Int ?? 9
         self.ambientEndHour = UserDefaults.standard.object(forKey: "recollect.ambientEndHour") as? Int ?? 19
 
+        if isUITesting {
+            self.lockManager.isLockEnabled = false
+            self.ambientModeEnabled = args.contains("--uitesting-ambient-enabled")
+            if args.contains("--uitesting-seed") {
+                try? self.mirrorStore.seedSampleArchive()
+            }
+        }
         self.captureEngine.recoverInterruptedChunks()
         self.syncClient.refreshQueueStats()
     }

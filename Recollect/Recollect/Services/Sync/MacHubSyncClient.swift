@@ -7,13 +7,13 @@ import Observation
 @Observable
 public final class MacHubSyncClient {
     public var hubBaseURLString: String {
-        didSet { UserDefaults.standard.set(hubBaseURLString, forKey: "recollect.macHubURL") }
+        didSet { userDefaults.set(hubBaseURLString, forKey: "recollect.macHubURL") }
     }
     public var allowVoiceNoteFastPath: Bool {
-        didSet { UserDefaults.standard.set(allowVoiceNoteFastPath, forKey: "recollect.voiceNoteFastPath") }
+        didSet { userDefaults.set(allowVoiceNoteFastPath, forKey: "recollect.voiceNoteFastPath") }
     }
     public var wifiOnlyUploads: Bool {
-        didSet { UserDefaults.standard.set(wifiOnlyUploads, forKey: "recollect.wifiOnly") }
+        didSet { userDefaults.set(wifiOnlyUploads, forKey: "recollect.wifiOnly") }
     }
 
     public private(set) var reachability: MacHubReachability = .unconfigured
@@ -24,14 +24,27 @@ public final class MacHubSyncClient {
 
     private let bufferStore: LocalBufferStore
     private let mirrorStore: OfflineMirrorStore
+    private let urlSession: URLSession
+    private let userDefaults: UserDefaults
+    private var ephemeralToken: String?
+    private let useKeychain: Bool
     private let tokenKey = "mac_hub_bearer_token"
 
-    public init(bufferStore: LocalBufferStore, mirrorStore: OfflineMirrorStore) {
+    public init(
+        bufferStore: LocalBufferStore,
+        mirrorStore: OfflineMirrorStore,
+        urlSession: URLSession = .shared,
+        userDefaults: UserDefaults = .standard,
+        useKeychain: Bool = true
+    ) {
         self.bufferStore = bufferStore
         self.mirrorStore = mirrorStore
-        self.hubBaseURLString = UserDefaults.standard.string(forKey: "recollect.macHubURL") ?? ""
-        self.allowVoiceNoteFastPath = UserDefaults.standard.object(forKey: "recollect.voiceNoteFastPath") as? Bool ?? true
-        self.wifiOnlyUploads = UserDefaults.standard.object(forKey: "recollect.wifiOnly") as? Bool ?? true
+        self.urlSession = urlSession
+        self.userDefaults = userDefaults
+        self.useKeychain = useKeychain
+        self.hubBaseURLString = userDefaults.string(forKey: "recollect.macHubURL") ?? ""
+        self.allowVoiceNoteFastPath = userDefaults.object(forKey: "recollect.voiceNoteFastPath") as? Bool ?? true
+        self.wifiOnlyUploads = userDefaults.object(forKey: "recollect.wifiOnly") as? Bool ?? true
         self.pendingUploadCount = bufferStore.pendingSyncCount()
         if !hubBaseURLString.isEmpty {
             self.reachability = .asleepOrOffline(lastError: nil)
@@ -39,8 +52,15 @@ public final class MacHubSyncClient {
     }
 
     public var deviceToken: String {
-        get { KeychainStore.load(forKey: tokenKey) ?? "" }
+        get {
+            if !useKeychain { return ephemeralToken ?? "" }
+            return KeychainStore.load(forKey: tokenKey) ?? ""
+        }
         set {
+            if !useKeychain {
+                ephemeralToken = newValue.isEmpty ? nil : newValue
+                return
+            }
             if newValue.isEmpty { KeychainStore.delete(forKey: tokenKey) }
             else { KeychainStore.save(newValue, forKey: tokenKey) }
         }
@@ -78,7 +98,7 @@ public final class MacHubSyncClient {
         applyAuth(&req)
 
         do {
-            let (data, resp) = try await URLSession.shared.data(for: req)
+            let (data, resp) = try await urlSession.data(for: req)
             guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
                 reachability = .asleepOrOffline(lastError: "Hub unreachable")
                 return false
@@ -141,7 +161,7 @@ public final class MacHubSyncClient {
                 "reason": item.reason
             ]
             req.httpBody = try? JSONSerialization.data(withJSONObject: body)
-            if let (_, resp) = try? await URLSession.shared.data(for: req),
+            if let (_, resp) = try? await urlSession.data(for: req),
                let http = resp as? HTTPURLResponse,
                (200..<300).contains(http.statusCode) {
                 try? bufferStore.clearPendingRangeDeletion(id: item.id)
@@ -203,7 +223,7 @@ public final class MacHubSyncClient {
         applyAuth(&req)
 
         do {
-            let (_, resp) = try await URLSession.shared.upload(for: req, fromFile: fileURL)
+            let (_, resp) = try await urlSession.upload(for: req, fromFile: fileURL)
             guard let http = resp as? HTTPURLResponse else { return false }
             if http.statusCode == 200 || http.statusCode == 201 {
                 try? bufferStore.markChunkSynced(chunk.chunkId)
@@ -226,7 +246,7 @@ public final class MacHubSyncClient {
         applyAuth(&req)
 
         do {
-            let (data, resp) = try await URLSession.shared.data(for: req)
+            let (data, resp) = try await urlSession.data(for: req)
             guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else { return 0 }
             let decoder = JSONDecoder()
             decoder.dateDecodingStrategy = .iso8601
@@ -255,7 +275,7 @@ public final class MacHubSyncClient {
         applyAuth(&req)
         req.httpBody = try JSONSerialization.data(withJSONObject: ["query": query])
 
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp) = try await urlSession.data(for: req)
         guard let http = resp as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
             throw URLError(.badServerResponse)
         }
@@ -269,7 +289,7 @@ public final class MacHubSyncClient {
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         applyAuth(&req)
         req.httpBody = try? JSONEncoder().encode(edit)
-        _ = try? await URLSession.shared.data(for: req)
+        _ = try? await urlSession.data(for: req)
     }
 
     public func sendAdjudication(itemId: String, payload: AdjudicationRequest) async {
@@ -279,7 +299,7 @@ public final class MacHubSyncClient {
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         applyAuth(&req)
         req.httpBody = try? JSONEncoder().encode(payload)
-        _ = try? await URLSession.shared.data(for: req)
+        _ = try? await urlSession.data(for: req)
     }
 
     public func hardDeleteSession(sessionId: String) async {
@@ -288,7 +308,7 @@ public final class MacHubSyncClient {
         var req = URLRequest(url: base.appendingPathComponent("v1/sessions/\(sessionId)"))
         req.httpMethod = "DELETE"
         applyAuth(&req)
-        _ = try? await URLSession.shared.data(for: req)
+        _ = try? await urlSession.data(for: req)
     }
 
     private func applyAuth(_ request: inout URLRequest) {

@@ -1,0 +1,33 @@
+{
+  "configurations" : [
+    {
+      "id" : "RECOLLECT-E2E-DEFAULT",
+      "name" : "Default",
+      "options" : {
+        "codeCoverage" : true
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Recollect.xcodeproj",
+        "identifier" : "RecollectTests",
+        "name" : "RecollectTests"
+      }
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Recollect.xcodeproj",
+        "identifier" : "RecollectUITests",
+        "name" : "RecollectUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

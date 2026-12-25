@@ -123,6 +123,7 @@ struct AskSearchView: View {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(.secondary)
             TextField("Search transcripts or ask a question…", text: $queryText)
+                .accessibilityIdentifier("ask.searchField")
                 .textInputAutocapitalization(.never)
                 .submitLabel(.search)
                 .onChange(of: queryText) { _, newValue in

@@ -69,6 +69,7 @@ struct SettingsView: View {
 
             Section {
                 Toggle("Enable Bounded Ambient Mode (Mode C)", isOn: $app.ambientModeEnabled)
+                    .accessibilityIdentifier("settings.ambientToggle")
                 if app.ambientModeEnabled {
                     Stepper("Active Start: \(app.ambientStartHour):00", value: $app.ambientStartHour, in: 5...14)
                     Stepper("Active End: \(app.ambientEndHour):00", value: $app.ambientEndHour, in: 15...23)

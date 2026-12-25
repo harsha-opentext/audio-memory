@@ -77,6 +77,7 @@ struct CaptureView: View {
                     .recollectGlassCircle(
                         tint: engine.isRecording ? RecollectTheme.recordingCoral : RecollectTheme.evidenceCyan
                     )
+                    .accessibilityIdentifier("capture.recordButton")
                     .sensoryFeedback(.impact(weight: .medium), trigger: engine.isRecording)
 
                     if let banner = engine.statusBanner {
@@ -127,6 +128,7 @@ struct CaptureView: View {
                             .padding(.vertical, 14)
                     }
                     .recollectGlassPill(tint: RecollectTheme.recordingCoral)
+                    .accessibilityIdentifier("capture.forgetRecentMenu")
                 }
 
                 if let redactionFeedback {
@@ -178,6 +180,7 @@ struct CaptureView: View {
                 } label: {
                     Image(systemName: "gearshape.fill")
                 }
+                .accessibilityIdentifier("nav.settingsButton")
             }
         }
         .confirmationDialog(
@@ -255,6 +258,7 @@ struct CaptureView: View {
                 }
                 .recollectGlassPill(tint: selected ? RecollectTheme.evidenceCyan : nil)
                 .opacity(engine.isRecording && !selected ? 0.45 : 1.0)
+                .accessibilityIdentifier("capture.mode.\(mode.rawValue)")
             }
         }
     }
@@ -274,6 +278,7 @@ struct CaptureView: View {
                             .padding(.vertical, 9)
                     }
                     .recollectGlassPill(tint: selected ? RecollectTheme.verifiedEmerald : nil)
+                    .accessibilityIdentifier("capture.consent.\(tag.rawValue)")
                 }
             }
             if engine.selectedConsent == .consentedGroup {

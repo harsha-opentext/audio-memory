@@ -119,6 +119,7 @@ struct TriageView: View {
                             .padding(.vertical, 9)
                     }
                     .recollectGlassPill(tint: RecollectTheme.verifiedEmerald)
+                    .accessibilityIdentifier("triage.confirm.\(item.itemId)")
 
                     Button {
                         adjudicate(item: item, status: .retracted, action: "retract")
@@ -130,6 +131,7 @@ struct TriageView: View {
                             .padding(.vertical, 9)
                     }
                     .recollectGlassPill(tint: RecollectTheme.recordingCoral)
+                    .accessibilityIdentifier("triage.retract.\(item.itemId)")
                 }
             }
         }

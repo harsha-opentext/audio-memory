@@ -90,6 +90,7 @@ struct SessionDetailView: View {
                                         .padding(7)
                                 }
                                 .recollectGlassCircle()
+                                .accessibilityIdentifier("session.editSegment.\(seg.segmentId)")
                             }
 
                             Text(seg.effectiveText)
@@ -130,6 +131,7 @@ struct SessionDetailView: View {
                     Section("Your Correction Overlay") {
                         TextEditor(text: $editDraftText)
                             .frame(minHeight: 120)
+                            .accessibilityIdentifier("session.editTextEditor")
                     }
                 }
                 .navigationTitle("Fix Transcript")
