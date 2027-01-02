@@ -1,0 +1,664 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		596CD168F8189CC2E369B606 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24543A6DF9719FAA1A1354CE /* AppContainer.swift */; };
+		08D2C32FA24BF249C162E3ED /* RecollectApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 674BE758BD4B76AF5F5CA21F /* RecollectApp.swift */; };
+		DF2A5A8E8B229D1CCE5B6C8C /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5985424863A4CD89F897B3A /* RootTabView.swift */; };
+		33EE9D4962CBE5A958D1F802 /* LiquidGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57468B494FF142A6172EEB5C /* LiquidGlass.swift */; };
+		B06E676E29CF0AEB2221ED19 /* RecollectTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB68524894D7FCD6056CC03 /* RecollectTheme.swift */; };
+		FD73174DCCAAAF34AE8004AB /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E12A66CAAAC9E0213FE6E546 /* WaveformView.swift */; };
+		2B682402BB5F0AF6DEBC9EEA /* AskSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD86EFAC880A1172AA9C92B5 /* AskSearchView.swift */; };
+		35120FD011B766235038B60F /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 292B4EC35004713A32D91BBE /* CaptureView.swift */; };
+		805FEB4029AC6AE552E85F6F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3A1F0EC9107A117CC41EBB /* SettingsView.swift */; };
+		A941D4CDA4B5D18B780247AD /* SessionDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4958EA7B0914FBB18766A154 /* SessionDetailView.swift */; };
+		EFABD650E85C6F4F0D98CDDD /* TimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 051E22370651511E2FE02BD0 /* TimelineView.swift */; };
+		1B731420CC615FA7755AA0C0 /* TriageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94C124CFF005B6346A32371F /* TriageView.swift */; };
+		A88355B0A4C895AF1A0CB3F8 /* RecollectIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393D1BAB698E23C7137413AC /* RecollectIntents.swift */; };
+		25EE2AA01F5E2D6A0BDA374E /* CaptureModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF25710080B2C87EE97EC8B4 /* CaptureModels.swift */; };
+		EB33611E36111BF280AFB8E9 /* LiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A47E8791DD6AF0AD954FAE79 /* LiveActivityAttributes.swift */; };
+		4219A4C481B5F76DEF5786B5 /* MemoryModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14E30D1DE606180E2937E4C0 /* MemoryModels.swift */; };
+		ADC2F3966398AF9AF6D2EB0C /* SyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BF0BB6631E487F86AC26F70 /* SyncModels.swift */; };
+		C72E36815B43FB941B22C650 /* AudioCaptureEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C3D359328794F1FE5179A7 /* AudioCaptureEngine.swift */; };
+		6A67CCA98DB5FDE5B6258FC0 /* AudioPlayerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B4233BBD9915476A304B133 /* AudioPlayerService.swift */; };
+		435CFFBFF90B13C39211DAFA /* AudioRingBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31B32784E367EE319C607CFE /* AudioRingBuffer.swift */; };
+		BF123CFF30BF6680036968E9 /* OnDeviceVAD.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62AA01E4CCAA79F693776D5 /* OnDeviceVAD.swift */; };
+		04A40E160B35551F5B4FFAD8 /* BiometricLockManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DCACBE004428AEF84A0F9F3 /* BiometricLockManager.swift */; };
+		2C80C5693B22D0881ECE3605 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF42F6BFD7D4B77289C065E7 /* KeychainStore.swift */; };
+		5E079AD02ACAE37D5F58DE3C /* RedactionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A987C392BB7614B8A65651C3 /* RedactionService.swift */; };
+		6437B080D907871EB63D876A /* LocalBufferStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EAFCB79FDDD8A5157DCCB6 /* LocalBufferStore.swift */; };
+		E905839E8F7E621BF5D8D1ED /* OfflineMirrorStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338FF771217CDCD023F65773 /* OfflineMirrorStore.swift */; };
+		199838307ED8B70CA8BC9DDF /* SQLiteDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5779F844100DC8699C8FEDEB /* SQLiteDatabase.swift */; };
+		89250CB054B6905DC969B924 /* BackgroundSyncScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCA194C4DD491CD333C705DC /* BackgroundSyncScheduler.swift */; };
+		AC4384EEF0327DE73036686A /* MacHubSyncClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D7CF1FC76DA9E93950CCAC /* MacHubSyncClient.swift */; };
+		59E137DAC57EA6E072E55BF2 /* QuickCaptureWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12453E8F04A30A0D118825C5 /* QuickCaptureWidget.swift */; };
+		4B2A3F9D4FFB2C13E33B4425 /* RecollectLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B742247593E17EAC6F3289EC /* RecollectLiveActivity.swift */; };
+		6A1D504F7ED9FADF11F389C2 /* RecollectWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD32A6E60E046C82D814AB7D /* RecollectWidgetsBundle.swift */; };
+		60F89956606A148F1FC49E98 /* LiveActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A47E8791DD6AF0AD954FAE79 /* LiveActivityAttributes.swift */; };
+		9E995D6504316F41FEA7ECA8 /* CaptureModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF25710080B2C87EE97EC8B4 /* CaptureModels.swift */; };
+		3E53F95510F3A242B95704ED /* AudioRingBufferTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58142347E5877DB6737E097E /* AudioRingBufferTests.swift */; };
+		C47A29DBBEB45D66EB8B4E50 /* E2ECapturePipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81566A6CFA89F9DD22E18546 /* E2ECapturePipelineTests.swift */; };
+		B2E0DFCA2E47CED0516853C4 /* E2EEpistemicAndQueryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F03A86E731AAEDEBBBDA012 /* E2EEpistemicAndQueryTests.swift */; };
+		22D6EFF79840D8AE99F4A9A9 /* E2ERedactionAndDeletionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D51F5B9DDA18408673460A9 /* E2ERedactionAndDeletionTests.swift */; };
+		1A1C77A45B962C3B6EC377F6 /* E2ESyncAndMirrorLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F77C664552CD504AF37C7202 /* E2ESyncAndMirrorLifecycleTests.swift */; };
+		9EFCF797398EF3FC130C84DC /* LocalBufferStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99572AC673BA72AEC38A9AB6 /* LocalBufferStoreTests.swift */; };
+		5219EFDEBFC50D406B3DA220 /* OfflineMirrorStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 350AE12031A8AC95F4AA2CB2 /* OfflineMirrorStoreTests.swift */; };
+		148A50413D02AD1F98867CAC /* MockMacHubURLProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69278DD6786F6DC57FFB2208 /* MockMacHubURLProtocol.swift */; };
+		A17943C37286E4787EC226A6 /* AskOfflineSearchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5C5515AB7A0A90A08108B5 /* AskOfflineSearchUITests.swift */; };
+		517774111BC94DE5628A45AD /* CaptureAndConsentUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC9863B2E2964567BB2FD7CC /* CaptureAndConsentUITests.swift */; };
+		16855DD1F1B4B39720D25224 /* SettingsAndAccessibilityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B876F6EC01F0D2B34E1C76C6 /* SettingsAndAccessibilityUITests.swift */; };
+		58AB1E805EC5C729EAF396DA /* RecollectAppRobot.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF22138A13637DA45692B913 /* RecollectAppRobot.swift */; };
+		88EA1CAF2AA838030674CE05 /* RecollectUITestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7DC66708919DBEF63665B7 /* RecollectUITestCase.swift */; };
+		E5FB72B383738C5504BE7CD8 /* TimelineAndDeletionUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFA7ECC5480DE042619C62FE /* TimelineAndDeletionUITests.swift */; };
+		7D87E49A0FA3A26002E852A9 /* TriageWorkflowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47DB15B93844F669C5BF3055 /* TriageWorkflowUITests.swift */; };
+		2347D7988F701F2E82D26C2A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */; };
+		FC21C91320A4B1346982E58D /* RecollectWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 265015407EA871F36E7BF9A0 /* RecollectWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0DD22CB6C2E8E29B0AF6C12D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D0B4FB380AA2B7941F94B3EE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 52754F4DF47DAAC7FDACB103;
+			remoteInfo = RecollectWidgets;
+		};
+		D36D33020B6BB89396BD1B34 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D0B4FB380AA2B7941F94B3EE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29E939701E5B3986BD547A0D;
+			remoteInfo = Recollect;
+		};
+		52E8029C9EA91C4C97009564 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D0B4FB380AA2B7941F94B3EE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29E939701E5B3986BD547A0D;
+			remoteInfo = Recollect;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		354DE1AFDDAA7FBB961D5290 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				FC21C91320A4B1346982E58D /* RecollectWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		F6B7592AB197CF20E4347C46 /* Recollect.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "Recollect.xctestplan"; path = "Recollect.xctestplan"; sourceTree = SOURCE_ROOT; };
+		24543A6DF9719FAA1A1354CE /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppContainer.swift"; path = "Recollect/App/AppContainer.swift"; sourceTree = SOURCE_ROOT; };
+		674BE758BD4B76AF5F5CA21F /* RecollectApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectApp.swift"; path = "Recollect/App/RecollectApp.swift"; sourceTree = SOURCE_ROOT; };
+		F5985424863A4CD89F897B3A /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RootTabView.swift"; path = "Recollect/App/RootTabView.swift"; sourceTree = SOURCE_ROOT; };
+		CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Recollect/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		57468B494FF142A6172EEB5C /* LiquidGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiquidGlass.swift"; path = "Recollect/DesignSystem/LiquidGlass.swift"; sourceTree = SOURCE_ROOT; };
+		7FB68524894D7FCD6056CC03 /* RecollectTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectTheme.swift"; path = "Recollect/DesignSystem/RecollectTheme.swift"; sourceTree = SOURCE_ROOT; };
+		E12A66CAAAC9E0213FE6E546 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WaveformView.swift"; path = "Recollect/DesignSystem/WaveformView.swift"; sourceTree = SOURCE_ROOT; };
+		FD86EFAC880A1172AA9C92B5 /* AskSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AskSearchView.swift"; path = "Recollect/Features/Ask/AskSearchView.swift"; sourceTree = SOURCE_ROOT; };
+		292B4EC35004713A32D91BBE /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CaptureView.swift"; path = "Recollect/Features/Capture/CaptureView.swift"; sourceTree = SOURCE_ROOT; };
+		3D3A1F0EC9107A117CC41EBB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "Recollect/Features/Settings/SettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		4958EA7B0914FBB18766A154 /* SessionDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionDetailView.swift"; path = "Recollect/Features/Timeline/SessionDetailView.swift"; sourceTree = SOURCE_ROOT; };
+		051E22370651511E2FE02BD0 /* TimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TimelineView.swift"; path = "Recollect/Features/Timeline/TimelineView.swift"; sourceTree = SOURCE_ROOT; };
+		94C124CFF005B6346A32371F /* TriageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TriageView.swift"; path = "Recollect/Features/Triage/TriageView.swift"; sourceTree = SOURCE_ROOT; };
+		F71C88669DF7C097D242132D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "Recollect/Info.plist"; sourceTree = SOURCE_ROOT; };
+		393D1BAB698E23C7137413AC /* RecollectIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectIntents.swift"; path = "Recollect/Intents/RecollectIntents.swift"; sourceTree = SOURCE_ROOT; };
+		FF25710080B2C87EE97EC8B4 /* CaptureModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CaptureModels.swift"; path = "Recollect/Models/CaptureModels.swift"; sourceTree = SOURCE_ROOT; };
+		A47E8791DD6AF0AD954FAE79 /* LiveActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiveActivityAttributes.swift"; path = "Recollect/Models/LiveActivityAttributes.swift"; sourceTree = SOURCE_ROOT; };
+		14E30D1DE606180E2937E4C0 /* MemoryModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MemoryModels.swift"; path = "Recollect/Models/MemoryModels.swift"; sourceTree = SOURCE_ROOT; };
+		3BF0BB6631E487F86AC26F70 /* SyncModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SyncModels.swift"; path = "Recollect/Models/SyncModels.swift"; sourceTree = SOURCE_ROOT; };
+		E72021CCA6E1EED643122B2D /* Recollect.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "Recollect.entitlements"; path = "Recollect/Recollect.entitlements"; sourceTree = SOURCE_ROOT; };
+		B0C3D359328794F1FE5179A7 /* AudioCaptureEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioCaptureEngine.swift"; path = "Recollect/Services/Audio/AudioCaptureEngine.swift"; sourceTree = SOURCE_ROOT; };
+		5B4233BBD9915476A304B133 /* AudioPlayerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioPlayerService.swift"; path = "Recollect/Services/Audio/AudioPlayerService.swift"; sourceTree = SOURCE_ROOT; };
+		31B32784E367EE319C607CFE /* AudioRingBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioRingBuffer.swift"; path = "Recollect/Services/Audio/AudioRingBuffer.swift"; sourceTree = SOURCE_ROOT; };
+		A62AA01E4CCAA79F693776D5 /* OnDeviceVAD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnDeviceVAD.swift"; path = "Recollect/Services/Audio/OnDeviceVAD.swift"; sourceTree = SOURCE_ROOT; };
+		5DCACBE004428AEF84A0F9F3 /* BiometricLockManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BiometricLockManager.swift"; path = "Recollect/Services/Security/BiometricLockManager.swift"; sourceTree = SOURCE_ROOT; };
+		EF42F6BFD7D4B77289C065E7 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeychainStore.swift"; path = "Recollect/Services/Security/KeychainStore.swift"; sourceTree = SOURCE_ROOT; };
+		A987C392BB7614B8A65651C3 /* RedactionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RedactionService.swift"; path = "Recollect/Services/Security/RedactionService.swift"; sourceTree = SOURCE_ROOT; };
+		33EAFCB79FDDD8A5157DCCB6 /* LocalBufferStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocalBufferStore.swift"; path = "Recollect/Services/Storage/LocalBufferStore.swift"; sourceTree = SOURCE_ROOT; };
+		338FF771217CDCD023F65773 /* OfflineMirrorStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfflineMirrorStore.swift"; path = "Recollect/Services/Storage/OfflineMirrorStore.swift"; sourceTree = SOURCE_ROOT; };
+		5779F844100DC8699C8FEDEB /* SQLiteDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SQLiteDatabase.swift"; path = "Recollect/Services/Storage/SQLiteDatabase.swift"; sourceTree = SOURCE_ROOT; };
+		FCA194C4DD491CD333C705DC /* BackgroundSyncScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BackgroundSyncScheduler.swift"; path = "Recollect/Services/Sync/BackgroundSyncScheduler.swift"; sourceTree = SOURCE_ROOT; };
+		D5D7CF1FC76DA9E93950CCAC /* MacHubSyncClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MacHubSyncClient.swift"; path = "Recollect/Services/Sync/MacHubSyncClient.swift"; sourceTree = SOURCE_ROOT; };
+		58142347E5877DB6737E097E /* AudioRingBufferTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AudioRingBufferTests.swift"; path = "RecollectTests/AudioRingBufferTests.swift"; sourceTree = SOURCE_ROOT; };
+		81566A6CFA89F9DD22E18546 /* E2ECapturePipelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "E2ECapturePipelineTests.swift"; path = "RecollectTests/E2ECapturePipelineTests.swift"; sourceTree = SOURCE_ROOT; };
+		6F03A86E731AAEDEBBBDA012 /* E2EEpistemicAndQueryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "E2EEpistemicAndQueryTests.swift"; path = "RecollectTests/E2EEpistemicAndQueryTests.swift"; sourceTree = SOURCE_ROOT; };
+		4D51F5B9DDA18408673460A9 /* E2ERedactionAndDeletionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "E2ERedactionAndDeletionTests.swift"; path = "RecollectTests/E2ERedactionAndDeletionTests.swift"; sourceTree = SOURCE_ROOT; };
+		F77C664552CD504AF37C7202 /* E2ESyncAndMirrorLifecycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "E2ESyncAndMirrorLifecycleTests.swift"; path = "RecollectTests/E2ESyncAndMirrorLifecycleTests.swift"; sourceTree = SOURCE_ROOT; };
+		99572AC673BA72AEC38A9AB6 /* LocalBufferStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocalBufferStoreTests.swift"; path = "RecollectTests/LocalBufferStoreTests.swift"; sourceTree = SOURCE_ROOT; };
+		350AE12031A8AC95F4AA2CB2 /* OfflineMirrorStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OfflineMirrorStoreTests.swift"; path = "RecollectTests/OfflineMirrorStoreTests.swift"; sourceTree = SOURCE_ROOT; };
+		69278DD6786F6DC57FFB2208 /* MockMacHubURLProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MockMacHubURLProtocol.swift"; path = "RecollectTests/Support/MockMacHubURLProtocol.swift"; sourceTree = SOURCE_ROOT; };
+		22F925896055F96CEF74FE4D /* RecollectUIAutomation.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = "RecollectUIAutomation.xctestplan"; path = "RecollectUIAutomation.xctestplan"; sourceTree = SOURCE_ROOT; };
+		FC5C5515AB7A0A90A08108B5 /* AskOfflineSearchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AskOfflineSearchUITests.swift"; path = "RecollectUITests/AskOfflineSearchUITests.swift"; sourceTree = SOURCE_ROOT; };
+		BC9863B2E2964567BB2FD7CC /* CaptureAndConsentUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CaptureAndConsentUITests.swift"; path = "RecollectUITests/CaptureAndConsentUITests.swift"; sourceTree = SOURCE_ROOT; };
+		B876F6EC01F0D2B34E1C76C6 /* SettingsAndAccessibilityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsAndAccessibilityUITests.swift"; path = "RecollectUITests/SettingsAndAccessibilityUITests.swift"; sourceTree = SOURCE_ROOT; };
+		EF22138A13637DA45692B913 /* RecollectAppRobot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectAppRobot.swift"; path = "RecollectUITests/Support/RecollectAppRobot.swift"; sourceTree = SOURCE_ROOT; };
+		EE7DC66708919DBEF63665B7 /* RecollectUITestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectUITestCase.swift"; path = "RecollectUITests/Support/RecollectUITestCase.swift"; sourceTree = SOURCE_ROOT; };
+		EFA7ECC5480DE042619C62FE /* TimelineAndDeletionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TimelineAndDeletionUITests.swift"; path = "RecollectUITests/TimelineAndDeletionUITests.swift"; sourceTree = SOURCE_ROOT; };
+		47DB15B93844F669C5BF3055 /* TriageWorkflowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TriageWorkflowUITests.swift"; path = "RecollectUITests/TriageWorkflowUITests.swift"; sourceTree = SOURCE_ROOT; };
+		BF8DEFD4AB31DEB40136A478 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "RecollectWidgets/Info.plist"; sourceTree = SOURCE_ROOT; };
+		12453E8F04A30A0D118825C5 /* QuickCaptureWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "QuickCaptureWidget.swift"; path = "RecollectWidgets/QuickCaptureWidget.swift"; sourceTree = SOURCE_ROOT; };
+		B742247593E17EAC6F3289EC /* RecollectLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectLiveActivity.swift"; path = "RecollectWidgets/RecollectLiveActivity.swift"; sourceTree = SOURCE_ROOT; };
+		CD32A6E60E046C82D814AB7D /* RecollectWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RecollectWidgetsBundle.swift"; path = "RecollectWidgets/RecollectWidgetsBundle.swift"; sourceTree = SOURCE_ROOT; };
+		7138AE0689AAB4834E84A824 /* Recollect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Recollect.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		265015407EA871F36E7BF9A0 /* RecollectWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RecollectWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BAD064102E4E39118744AA96 /* RecollectTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RecollectTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		70D66879A8DF6E5A7AC7BED2 /* RecollectUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RecollectUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		DF891E785808226D241F246E = {
+			isa = PBXGroup;
+			children = (
+				746B7BF6330456412B212932 /* Recollect */,
+				1087A424D1B7B47FC3A3F087 /* RecollectWidgets */,
+				2537C279940BEAD226101D54 /* RecollectTests */,
+				F4FF74A128FBB968D68B7812 /* RecollectUITests */,
+				F6B7592AB197CF20E4347C46 /* Recollect.xctestplan */,
+				22F925896055F96CEF74FE4D /* RecollectUIAutomation.xctestplan */,
+				5151B46607EBC8890D8DFCC2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		746B7BF6330456412B212932 /* Recollect */ = {
+			isa = PBXGroup;
+			children = (
+				24543A6DF9719FAA1A1354CE /* AppContainer.swift */,
+				674BE758BD4B76AF5F5CA21F /* RecollectApp.swift */,
+				F5985424863A4CD89F897B3A /* RootTabView.swift */,
+				57468B494FF142A6172EEB5C /* LiquidGlass.swift */,
+				7FB68524894D7FCD6056CC03 /* RecollectTheme.swift */,
+				E12A66CAAAC9E0213FE6E546 /* WaveformView.swift */,
+				FD86EFAC880A1172AA9C92B5 /* AskSearchView.swift */,
+				292B4EC35004713A32D91BBE /* CaptureView.swift */,
+				3D3A1F0EC9107A117CC41EBB /* SettingsView.swift */,
+				4958EA7B0914FBB18766A154 /* SessionDetailView.swift */,
+				051E22370651511E2FE02BD0 /* TimelineView.swift */,
+				94C124CFF005B6346A32371F /* TriageView.swift */,
+				393D1BAB698E23C7137413AC /* RecollectIntents.swift */,
+				FF25710080B2C87EE97EC8B4 /* CaptureModels.swift */,
+				A47E8791DD6AF0AD954FAE79 /* LiveActivityAttributes.swift */,
+				14E30D1DE606180E2937E4C0 /* MemoryModels.swift */,
+				3BF0BB6631E487F86AC26F70 /* SyncModels.swift */,
+				B0C3D359328794F1FE5179A7 /* AudioCaptureEngine.swift */,
+				5B4233BBD9915476A304B133 /* AudioPlayerService.swift */,
+				31B32784E367EE319C607CFE /* AudioRingBuffer.swift */,
+				A62AA01E4CCAA79F693776D5 /* OnDeviceVAD.swift */,
+				5DCACBE004428AEF84A0F9F3 /* BiometricLockManager.swift */,
+				EF42F6BFD7D4B77289C065E7 /* KeychainStore.swift */,
+				A987C392BB7614B8A65651C3 /* RedactionService.swift */,
+				33EAFCB79FDDD8A5157DCCB6 /* LocalBufferStore.swift */,
+				338FF771217CDCD023F65773 /* OfflineMirrorStore.swift */,
+				5779F844100DC8699C8FEDEB /* SQLiteDatabase.swift */,
+				FCA194C4DD491CD333C705DC /* BackgroundSyncScheduler.swift */,
+				D5D7CF1FC76DA9E93950CCAC /* MacHubSyncClient.swift */,
+				CFDBAC21689581B04CB7ABB5 /* Assets.xcassets */,
+				F71C88669DF7C097D242132D /* Info.plist */,
+				E72021CCA6E1EED643122B2D /* Recollect.entitlements */,
+			);
+			name = Recollect;
+			sourceTree = "<group>";
+		};
+		1087A424D1B7B47FC3A3F087 /* RecollectWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				12453E8F04A30A0D118825C5 /* QuickCaptureWidget.swift */,
+				B742247593E17EAC6F3289EC /* RecollectLiveActivity.swift */,
+				CD32A6E60E046C82D814AB7D /* RecollectWidgetsBundle.swift */,
+				BF8DEFD4AB31DEB40136A478 /* Info.plist */,
+			);
+			name = RecollectWidgets;
+			sourceTree = "<group>";
+		};
+		2537C279940BEAD226101D54 /* RecollectTests */ = {
+			isa = PBXGroup;
+			children = (
+				58142347E5877DB6737E097E /* AudioRingBufferTests.swift */,
+				81566A6CFA89F9DD22E18546 /* E2ECapturePipelineTests.swift */,
+				6F03A86E731AAEDEBBBDA012 /* E2EEpistemicAndQueryTests.swift */,
+				4D51F5B9DDA18408673460A9 /* E2ERedactionAndDeletionTests.swift */,
+				F77C664552CD504AF37C7202 /* E2ESyncAndMirrorLifecycleTests.swift */,
+				99572AC673BA72AEC38A9AB6 /* LocalBufferStoreTests.swift */,
+				350AE12031A8AC95F4AA2CB2 /* OfflineMirrorStoreTests.swift */,
+				69278DD6786F6DC57FFB2208 /* MockMacHubURLProtocol.swift */,
+			);
+			name = RecollectTests;
+			sourceTree = "<group>";
+		};
+		F4FF74A128FBB968D68B7812 /* RecollectUITests */ = {
+			isa = PBXGroup;
+			children = (
+				FC5C5515AB7A0A90A08108B5 /* AskOfflineSearchUITests.swift */,
+				BC9863B2E2964567BB2FD7CC /* CaptureAndConsentUITests.swift */,
+				B876F6EC01F0D2B34E1C76C6 /* SettingsAndAccessibilityUITests.swift */,
+				EF22138A13637DA45692B913 /* RecollectAppRobot.swift */,
+				EE7DC66708919DBEF63665B7 /* RecollectUITestCase.swift */,
+				EFA7ECC5480DE042619C62FE /* TimelineAndDeletionUITests.swift */,
+				47DB15B93844F669C5BF3055 /* TriageWorkflowUITests.swift */,
+			);
+			name = RecollectUITests;
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7138AE0689AAB4834E84A824 /* Recollect.app */,
+				265015407EA871F36E7BF9A0 /* RecollectWidgets.appex */,
+				BAD064102E4E39118744AA96 /* RecollectTests.xctest */,
+				70D66879A8DF6E5A7AC7BED2 /* RecollectUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		29E939701E5B3986BD547A0D /* Recollect */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23746EFE221170E24101FE05 /* Build configuration list for PBXNativeTarget "Recollect" */;
+			buildPhases = (
+				8682261519D15BD64A9E5D31 /* Sources */,
+				E28FAD8F60ECDED9B4AD087A /* Resources */,
+				354DE1AFDDAA7FBB961D5290 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D4A9F4575995553F848634DB /* PBXTargetDependency */,
+			);
+			name = Recollect;
+			productName = Recollect;
+			productReference = 7138AE0689AAB4834E84A824 /* Recollect.app */;
+			productType = "com.apple.product-type.application";
+		};
+		52754F4DF47DAAC7FDACB103 /* RecollectWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3830FEBA1CBED008B7D01379 /* Build configuration list for PBXNativeTarget "RecollectWidgets" */;
+			buildPhases = (
+				85B53C7A615CCE39E04693F3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RecollectWidgets;
+			productName = RecollectWidgets;
+			productReference = 265015407EA871F36E7BF9A0 /* RecollectWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		EF69A4D4B3323831484B2D97 /* RecollectTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 48751F087EE6031B0313610C /* Build configuration list for PBXNativeTarget "RecollectTests" */;
+			buildPhases = (
+				29BEEA3D856852A8CC3247ED /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6D0546F5923B0110C6BB2B63 /* PBXTargetDependency */,
+			);
+			name = RecollectTests;
+			productName = RecollectTests;
+			productReference = BAD064102E4E39118744AA96 /* RecollectTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		60C939333725E865E1E586F0 /* RecollectUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0C690BE3650202EB4B0D17FA /* Build configuration list for PBXNativeTarget "RecollectUITests" */;
+			buildPhases = (
+				396387BF1E063AF9DAEAED11 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				553CD8427F1BC72CB2FCD7F8 /* PBXTargetDependency */,
+			);
+			name = RecollectUITests;
+			productName = RecollectUITests;
+			productReference = 70D66879A8DF6E5A7AC7BED2 /* RecollectUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D0B4FB380AA2B7941F94B3EE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					EF69A4D4B3323831484B2D97 = {
+						TestTargetID = 29E939701E5B3986BD547A0D;
+					};
+					60C939333725E865E1E586F0 = {
+						TestTargetID = 29E939701E5B3986BD547A0D;
+					};
+				};
+			};
+			buildConfigurationList = 3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "Recollect" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DF891E785808226D241F246E;
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				29E939701E5B3986BD547A0D /* Recollect */,
+				52754F4DF47DAAC7FDACB103 /* RecollectWidgets */,
+				EF69A4D4B3323831484B2D97 /* RecollectTests */,
+				60C939333725E865E1E586F0 /* RecollectUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E28FAD8F60ECDED9B4AD087A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2347D7988F701F2E82D26C2A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8682261519D15BD64A9E5D31 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				596CD168F8189CC2E369B606 /* AppContainer.swift */,
+				08D2C32FA24BF249C162E3ED /* RecollectApp.swift */,
+				DF2A5A8E8B229D1CCE5B6C8C /* RootTabView.swift */,
+				33EE9D4962CBE5A958D1F802 /* LiquidGlass.swift */,
+				B06E676E29CF0AEB2221ED19 /* RecollectTheme.swift */,
+				FD73174DCCAAAF34AE8004AB /* WaveformView.swift */,
+				2B682402BB5F0AF6DEBC9EEA /* AskSearchView.swift */,
+				35120FD011B766235038B60F /* CaptureView.swift */,
+				805FEB4029AC6AE552E85F6F /* SettingsView.swift */,
+				A941D4CDA4B5D18B780247AD /* SessionDetailView.swift */,
+				EFABD650E85C6F4F0D98CDDD /* TimelineView.swift */,
+				1B731420CC615FA7755AA0C0 /* TriageView.swift */,
+				A88355B0A4C895AF1A0CB3F8 /* RecollectIntents.swift */,
+				25EE2AA01F5E2D6A0BDA374E /* CaptureModels.swift */,
+				EB33611E36111BF280AFB8E9 /* LiveActivityAttributes.swift */,
+				4219A4C481B5F76DEF5786B5 /* MemoryModels.swift */,
+				ADC2F3966398AF9AF6D2EB0C /* SyncModels.swift */,
+				C72E36815B43FB941B22C650 /* AudioCaptureEngine.swift */,
+				6A67CCA98DB5FDE5B6258FC0 /* AudioPlayerService.swift */,
+				435CFFBFF90B13C39211DAFA /* AudioRingBuffer.swift */,
+				BF123CFF30BF6680036968E9 /* OnDeviceVAD.swift */,
+				04A40E160B35551F5B4FFAD8 /* BiometricLockManager.swift */,
+				2C80C5693B22D0881ECE3605 /* KeychainStore.swift */,
+				5E079AD02ACAE37D5F58DE3C /* RedactionService.swift */,
+				6437B080D907871EB63D876A /* LocalBufferStore.swift */,
+				E905839E8F7E621BF5D8D1ED /* OfflineMirrorStore.swift */,
+				199838307ED8B70CA8BC9DDF /* SQLiteDatabase.swift */,
+				89250CB054B6905DC969B924 /* BackgroundSyncScheduler.swift */,
+				AC4384EEF0327DE73036686A /* MacHubSyncClient.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		85B53C7A615CCE39E04693F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59E137DAC57EA6E072E55BF2 /* QuickCaptureWidget.swift */,
+				4B2A3F9D4FFB2C13E33B4425 /* RecollectLiveActivity.swift */,
+				6A1D504F7ED9FADF11F389C2 /* RecollectWidgetsBundle.swift */,
+				60F89956606A148F1FC49E98 /* LiveActivityAttributes.swift */,
+				9E995D6504316F41FEA7ECA8 /* CaptureModels.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29BEEA3D856852A8CC3247ED /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E53F95510F3A242B95704ED /* AudioRingBufferTests.swift */,
+				C47A29DBBEB45D66EB8B4E50 /* E2ECapturePipelineTests.swift */,
+				B2E0DFCA2E47CED0516853C4 /* E2EEpistemicAndQueryTests.swift */,
+				22D6EFF79840D8AE99F4A9A9 /* E2ERedactionAndDeletionTests.swift */,
+				1A1C77A45B962C3B6EC377F6 /* E2ESyncAndMirrorLifecycleTests.swift */,
+				9EFCF797398EF3FC130C84DC /* LocalBufferStoreTests.swift */,
+				5219EFDEBFC50D406B3DA220 /* OfflineMirrorStoreTests.swift */,
+				148A50413D02AD1F98867CAC /* MockMacHubURLProtocol.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		396387BF1E063AF9DAEAED11 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A17943C37286E4787EC226A6 /* AskOfflineSearchUITests.swift */,
+				517774111BC94DE5628A45AD /* CaptureAndConsentUITests.swift */,
+				16855DD1F1B4B39720D25224 /* SettingsAndAccessibilityUITests.swift */,
+				58AB1E805EC5C729EAF396DA /* RecollectAppRobot.swift */,
+				88EA1CAF2AA838030674CE05 /* RecollectUITestCase.swift */,
+				E5FB72B383738C5504BE7CD8 /* TimelineAndDeletionUITests.swift */,
+				7D87E49A0FA3A26002E852A9 /* TriageWorkflowUITests.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D4A9F4575995553F848634DB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 52754F4DF47DAAC7FDACB103 /* RecollectWidgets */;
+			targetProxy = 0DD22CB6C2E8E29B0AF6C12D /* PBXContainerItemProxy */;
+		};
+		6D0546F5923B0110C6BB2B63 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29E939701E5B3986BD547A0D /* Recollect */;
+			targetProxy = D36D33020B6BB89396BD1B34 /* PBXContainerItemProxy */;
+		};
+		553CD8427F1BC72CB2FCD7F8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 29E939701E5B3986BD547A0D /* Recollect */;
+			targetProxy = 52E8029C9EA91C4C97009564 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		EB6E5D967270059D7AFB70E6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		E945B431F0654FF7B8A22491 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		164D612A53160728F50DE8A7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Recollect/Recollect.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Recollect/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_BUNDLE_IDENTIFIER = com.harsha.recollect;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_LIVE_ACTIVITIES = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3807E0A279164237B7D51745 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Recollect/Recollect.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = Recollect/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_BUNDLE_IDENTIFIER = com.harsha.recollect;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_LIVE_ACTIVITIES = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		DFF2C4BC096616730E654AF9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = RecollectWidgets/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.harsha.recollect.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AAA3F1CB9C405830E9B0C398 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = RecollectWidgets/Info.plist;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.harsha.recollect.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		34EF0AA8F280F498AB5E5518 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_BUNDLE_IDENTIFIER = com.harsha.recollect.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Recollect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Recollect";
+			};
+			name = Debug;
+		};
+		486086BC6E695A90791071EE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				OTHER_LDFLAGS = "-lsqlite3";
+				PRODUCT_BUNDLE_IDENTIFIER = com.harsha.recollect.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Recollect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Recollect";
+			};
+			name = Release;
+		};
+		2B5062469BFCFE91CAAD34F9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_BUNDLE_IDENTIFIER = com.harsha.recollect.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Recollect;
+			};
+			name = Debug;
+		};
+		F4B1C3F78D78F939E4DBB5FA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				PRODUCT_BUNDLE_IDENTIFIER = com.harsha.recollect.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Recollect;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "Recollect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EB6E5D967270059D7AFB70E6 /* Debug */,
+				E945B431F0654FF7B8A22491 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		23746EFE221170E24101FE05 /* Build configuration list for PBXNativeTarget "Recollect" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				164D612A53160728F50DE8A7 /* Debug */,
+				3807E0A279164237B7D51745 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3830FEBA1CBED008B7D01379 /* Build configuration list for PBXNativeTarget "RecollectWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DFF2C4BC096616730E654AF9 /* Debug */,
+				AAA3F1CB9C405830E9B0C398 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		48751F087EE6031B0313610C /* Build configuration list for PBXNativeTarget "RecollectTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				34EF0AA8F280F498AB5E5518 /* Debug */,
+				486086BC6E695A90791071EE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0C690BE3650202EB4B0D17FA /* Build configuration list for PBXNativeTarget "RecollectUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B5062469BFCFE91CAAD34F9 /* Debug */,
+				F4B1C3F78D78F939E4DBB5FA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D0B4FB380AA2B7941F94B3EE /* Project object */;
+}

@@ -1,0 +1,85 @@
+name: Recollect
+options:
+  bundleIdPrefix: com.harsha
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  Recollect:
+    type: application
+    platform: iOS
+    sources:
+      - path: Recollect
+    info:
+      path: Recollect/Info.plist
+    entitlements:
+      path: Recollect/Recollect.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.harsha.recollect
+        INFOPLIST_FILE: Recollect/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Recollect/Recollect.entitlements
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SUPPORTS_LIVE_ACTIVITIES: YES
+        OTHER_LDFLAGS: "-lsqlite3"
+    dependencies:
+      - target: RecollectWidgets
+        embed: true
+  RecollectWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: RecollectWidgets
+      - path: Recollect/Models/LiveActivityAttributes.swift
+      - path: Recollect/Models/CaptureModels.swift
+    info:
+      path: RecollectWidgets/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.harsha.recollect.widgets
+        INFOPLIST_FILE: RecollectWidgets/Info.plist
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SKIP_INSTALL: YES
+  RecollectTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RecollectTests
+    dependencies:
+      - target: Recollect
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.harsha.recollect.tests
+        OTHER_LDFLAGS: "-lsqlite3"
+  RecollectUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: RecollectUITests
+    dependencies:
+      - target: Recollect
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.harsha.recollect.uitests
+        TEST_TARGET_NAME: Recollect
+schemes:
+  Recollect:
+    build:
+      targets:
+        Recollect: all
+        RecollectTests: [test]
+        RecollectUITests: [test]
+    test:
+      testPlans:
+        - path: Recollect.xctestplan
+          defaultPlan: true
+        - path: RecollectUIAutomation.xctestplan
